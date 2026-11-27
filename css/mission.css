@@ -1,0 +1,109 @@
+/* ============ MISSION / VISION ============ */
+.mv-shell {
+  position: relative;
+  min-height: 480px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.mv-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  background-size: cover;
+  background-position: center;
+  transition: width .8s var(--ease);
+  display: flex;
+  align-items: flex-end;
+}
+
+.mv-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(19, 18, 9, .2), rgba(19, 18, 9, .86));
+}
+
+.mv-panel.mission {
+  left: 0;
+  background-image: url('../images/mission/mission.jpg');
+}
+
+.mv-panel.vision {
+  right: 0;
+  background-image: url('../images/mission/vision.jpg');
+}
+
+@media (hover:hover) and (min-width:901px) {
+  .mv-shell:hover .mv-panel.mission {
+    width: 44%;
+  }
+
+  .mv-shell:hover .mv-panel.vision {
+    width: 44%;
+  }
+
+  .mv-panel:hover {
+    width: 60% !important;
+  }
+}
+
+.mv-content {
+  position: relative;
+  z-index: 2;
+  padding: 52px;
+  color: var(--stone);
+}
+
+.mv-content .eyebrow {
+  color: var(--sand);
+}
+
+.mv-content h3 {
+  font-size: clamp(28px, 2.6vw, 40px);
+  margin: 16px 0 14px;
+}
+
+.mv-content p {
+  max-width: 32ch;
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: .85;
+}
+
+/* Tablet and phone */
+@media (max-width:900px) {
+  .mv-shell {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mv-panel {
+    position: relative;
+    width: 100%;
+    min-height: 340px;
+    transition: none;
+  }
+
+  .mv-content {
+    padding: 28px 22px;
+  }
+
+  .mv-content p {
+    max-width: none;
+  }
+}
+
+@media (max-width:600px) {
+  .mv-panel {
+    min-height: 350px;
+  }
+
+  .mv-content h3 {
+    font-size: 24px;
+    margin: 10px 0 10px;
+  }
+}

@@ -1,0 +1,251 @@
+/* ============ COOKIE CONSENT============ */
+.ck-backdrop {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9000;
+  width: calc(100% - 48px);
+  max-width: 380px;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity .4s var(--ease), transform .45s var(--ease), visibility 0s linear .4s;
+}
+
+.ck-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: none;
+  transition: opacity .4s var(--ease), transform .45s var(--ease), visibility 0s;
+}
+
+.ck-card {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  pointer-events: auto;
+  background: var(--stone);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 26px 24px 22px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+}
+
+.ck-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  color: var(--ink);
+  opacity: .55;
+  transition: opacity .2s, background .2s;
+}
+
+.ck-close:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, .06);
+}
+
+.ck-close::before,
+.ck-close::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.ck-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.ck-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.ck-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  padding-right: 28px;
+}
+
+.ck-text {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.6;
+  opacity: .7;
+  margin: 0 0 18px;
+}
+
+.ck-text a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* buttons */
+.ck-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  padding: 13px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+}
+
+.ck-btn-primary {
+  background: var(--forest);
+  color: var(--stone);
+}
+
+.ck-btn-primary:hover {
+  background: var(--charcoal);
+}
+
+.ck-btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: rgba(0, 0, 0, .12);
+}
+
+.ck-btn-ghost:hover {
+  border-color: var(--ink);
+}
+
+.ck-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* manage panel */
+.ck-view[hidden] {
+  display: none;
+}
+
+.ck-opts {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 22px;
+  border-top: 1px solid rgba(0, 0, 0, .08);
+}
+
+.ck-opt {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, .08);
+}
+
+.ck-opt strong {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.ck-opt span {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.55;
+  opacity: .65;
+  display: block;
+}
+
+.ck-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 24px;
+  margin-top: 2px;
+}
+
+.ck-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.ck-switch i {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, .18);
+  transition: background .3s var(--ease);
+}
+
+.ck-switch i::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+  transition: transform .3s var(--ease);
+}
+
+.ck-switch input:checked+i {
+  background: var(--forest);
+}
+
+.ck-switch input:checked+i::after {
+  transform: translateX(18px);
+}
+
+.ck-switch input:disabled {
+  cursor: not-allowed;
+}
+
+.ck-switch input:disabled+i {
+  opacity: .55;
+}
+
+.ck-switch input:focus-visible+i {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+
+@media (max-width:600px) {
+  .ck-backdrop {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    width: auto;
+    max-width: none;
+  }
+
+  .ck-card {
+    padding: 22px 20px 20px;
+  }
+}

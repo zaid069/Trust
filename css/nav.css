@@ -1,0 +1,385 @@
+/* ============ NAV ============ */
+header.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  padding: 20px 6vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: padding .5s var(--ease), background .5s var(--ease), box-shadow .5s var(--ease), backdrop-filter .5s var(--ease);
+}
+
+header.site-nav .m-logo,
+header.site-nav .nav-close,
+header.site-nav .menu-toggle {
+  display: none;
+}
+
+/* Logo */
+header.site-nav nav .logo {
+  display: flex;
+  align-items: center;
+  color: var(--stone);
+  white-space: nowrap;
+  transition: opacity .5s var(--ease), transform .5s var(--ease);
+}
+
+header.site-nav nav .logo .logo-img {
+  height: 44px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  transition: height .5s var(--ease), filter .3s ease;
+}
+
+/* Nav links */
+header.site-nav nav {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  width: 100%;
+  transition: opacity .5s var(--ease), transform .5s var(--ease), visibility .5s var(--ease),
+    background .5s var(--ease), border-radius .5s var(--ease), padding .5s var(--ease),
+    box-shadow .5s var(--ease), backdrop-filter .5s var(--ease), width .5s var(--ease);
+}
+
+header.site-nav nav a[data-page="home"] {
+  margin-left: auto;
+}
+
+/* Nav link styles */
+header.site-nav nav a:not(.logo) {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--stone);
+  position: relative;
+  padding: 10px 12px;
+  opacity: .82;
+  border-radius: 100px;
+  transition: opacity .3s ease, background .3s ease, color .3s ease, border-color .3s ease, padding .5s var(--ease), font-size .5s var(--ease);
+}
+
+header.site-nav nav a:not(.logo):not(.nav-cta):hover {
+  opacity: 1;
+}
+
+header.site-nav nav a:not(.logo):not(.nav-cta).current {
+  opacity: 1;
+}
+
+/* Contact Us */
+header.site-nav nav a.nav-cta {
+  color: var(--charcoal);
+  border: 1px solid transparent;
+  margin-left: 8px;
+  padding: 11px 24px;
+  opacity: 1;
+}
+
+/* Mobile toggle: hamburger lines (shared by the open/close animation) */
+.menu-toggle span {
+  height: 2px;
+  background: var(--sand);
+  width: 100%;
+  transition: transform .3s ease, opacity .3s ease, background .3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+
+/* ============================================================
+   DESKTOP ONLY — underline hover + scrolled pill capsule
+============================================================ */
+@media (min-width:901px) {
+
+  header.site-nav nav a:not(.logo):not(.nav-cta)::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 6px;
+    width: 0;
+    height: 2px;
+    background: var(--sand);
+    transition: width .4s var(--ease);
+  }
+
+  header.site-nav nav a:not(.logo):not(.nav-cta):hover::after,
+  header.site-nav nav a:not(.logo):not(.nav-cta).current::after {
+    width: calc(100% - 24px);
+  }
+
+  /* Contact Us at the top of the page: .btn-ghost look
+     (same values as .btn-ghost in buttons.css: outline, sand on hover).
+     Once the page scrolls, these rules stop applying and it returns to the .btn-primary look. */
+  header.site-nav:not(.scrolled) nav a.nav-cta {
+    background: transparent;
+    color: var(--stone);
+    border-color: rgba(238, 232, 218, 0.4);
+  }
+
+  header.site-nav:not(.scrolled) nav a.nav-cta::before {
+    display: none;
+  }
+
+  /* no rising fill on hover, like btn-ghost */
+  header.site-nav:not(.scrolled) nav a.nav-cta:hover {
+    border-color: var(--sand);
+    color: var(--sand);
+  }
+
+  /* Scrolled state — pill capsule far right */
+  header.site-nav.scrolled {
+    padding: 8px 10px;
+    background: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  header.site-nav.scrolled nav {
+    position: absolute;
+    right: 2vw;
+    left: auto;
+    top: calc(50% + 23px);
+    transform: translateY(-50%);
+    width: auto;
+    background: rgba(34, 51, 40, 0.90);
+    backdrop-filter: blur(18px) saturate(1.2);
+    border: 1px solid rgba(238, 232, 218, 0.12);
+    border-radius: 9999px;
+    padding: 8px 14px;
+    gap: 2px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.32);
+  }
+
+  /* Logo inside pill */
+  header.site-nav.scrolled nav .logo {
+    display: flex;
+    margin-right: 4px;
+    padding: 2px 4px;
+  }
+
+  header.site-nav.scrolled nav .logo .logo-img {
+    height: 28px;
+    filter: brightness(0) invert(1);
+  }
+
+  /* Links inside pill */
+  header.site-nav.scrolled nav a:not(.logo):not(.nav-cta) {
+    padding: 8px 12px;
+    font-size: 11px;
+    opacity: 1;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  header.site-nav.scrolled nav a:not(.logo):not(.nav-cta)::after {
+    display: none;
+  }
+
+  header.site-nav.scrolled nav a:not(.logo):not(.nav-cta) {
+    background: transparent;
+    color: var(--stone);
+  }
+
+  header.site-nav.scrolled nav a:not(.logo):not(.nav-cta):hover {
+    background: rgba(238, 232, 218, 0.12);
+    color: var(--stone);
+  }
+
+  header.site-nav.scrolled nav a:not(.logo):not(.nav-cta).current {
+    background: transparent;
+    color: var(--sand);
+  }
+
+  /* Contact Us pill button (look comes from .btn-primary) */
+  header.site-nav.scrolled nav a.nav-cta {
+    margin-left: 4px;
+    padding: 8px 18px;
+  }
+}
+
+
+/* ============================================================
+   MOBILE ONLY — capsule bar (logo left, hamburger right)
+   that opens a full-screen forest-green menu
+============================================================ */
+@media (max-width:900px) {
+
+  /* ---- Capsule bar (about 46px tall) ---- */
+  header.site-nav {
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    padding: 5px 5px 5px 18px;
+    flex-wrap: nowrap;
+  }
+
+  /* The capsule background lives on a pseudo-element, so the header itself has no
+     backdrop-filter (that would trap the fixed full-screen menu inside the capsule) */
+  header.site-nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--forest) 92%, transparent);
+    border: 1px solid rgba(238, 232, 218, .12);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, .32);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
+  }
+
+  header.site-nav .m-logo {
+    display: flex;
+    align-items: center;
+  }
+
+  header.site-nav .m-logo img {
+    height: 26px;
+    width: auto;
+    filter: brightness(0) invert(1);
+  }
+
+  header.site-nav .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(238, 232, 218, .1);
+    cursor: pointer;
+  }
+
+  header.site-nav .menu-toggle span {
+    width: 16px;
+    background: var(--stone);
+  }
+
+  /* ---- Full-screen menu ---- */
+  header.site-nav nav {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: auto;
+    margin: 0;
+    padding: 20px 30px 40px;
+    background: var(--forest);
+    overflow-y: auto;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(100%);
+    pointer-events: none;
+    transition: transform .45s var(--ease), opacity .3s ease, visibility 0s linear .45s;
+  }
+
+  header.site-nav nav.open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition: transform .45s var(--ease), opacity .3s ease, visibility 0s;
+  }
+
+  body.nav-open {
+    overflow: hidden;
+  }
+
+  /* logo (top-left) and close button (top-right) sit exactly where the capsule's were */
+  header.site-nav nav .logo {
+    align-self: flex-start;
+    margin: 0 0 clamp(40px, 12vh, 110px);
+    padding: 0;
+  }
+
+  header.site-nav nav .logo .logo-img {
+    height: 26px;
+  }
+
+  header.site-nav .nav-close {
+    display: block;
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(238, 232, 218, .1);
+    cursor: pointer;
+  }
+
+  header.site-nav .nav-close::before,
+  header.site-nav .nav-close::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--stone);
+  }
+
+  header.site-nav .nav-close::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  header.site-nav .nav-close::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  /* links: big rows with a divider */
+  header.site-nav nav a[data-page="home"] {
+    margin-left: 0;
+  }
+
+  header.site-nav nav a:not(.logo):not(.nav-cta) {
+    display: block;
+    padding: 20px 4px;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(238, 232, 218, .14);
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--stone);
+    opacity: 1;
+  }
+
+  header.site-nav nav a:not(.logo):not(.nav-cta).current {
+    color: var(--sand);
+  }
+
+  /* Contact Us pill, centred under the links (look comes from .btn-primary) */
+  header.site-nav nav a.nav-cta {
+    align-self: center;
+    margin: 40px 0 0;
+    padding: 14px 34px;
+    font-size: 13px;
+    justify-content: center;
+  }
+}
