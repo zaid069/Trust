@@ -76,21 +76,48 @@ const faqData = [
   { cat: 'engagement', q: 'Iora Ecological Trust at the IUCN World Conservation Congress 2025', a: 'Iora Ecological Trust participated in the IUCN World Conservation Congress 2025, held in Abu Dhabi, United Arab Emirates. Represented by a leadership delegation including Mr Swapan Mehra, Dr Madhu Verma, and Dr N Manika, the organisation engaged in high-level sessions focused on advancing nature, climate action, and social justice. Our team member Dr Manika contributed to the congress as a featured speaker, sharing her critical perspectives on inclusive conservation and sector leadership. Our engagement at the Congress centred on knowledge exchange and partnership-building, as we pave the way for long-term, equitable, and nature-positive global conservation strategies.' },
 ];
 
-const trustees = [
-  { name: "Mr. Swapan Mehra", role: "Founder and Trustee", img: 'images/team/t1.jpeg', bio: "Mr. Swapan Mehra is an environmental finance and climate policy expert with over 16 years of experience in developing climate change mitigation and adaptation projects." },
-  { name: "Mr. Raj Kumar Srivastava", role: "Trustee", img: 'images/team/t2.jpeg', bio: "Mr. RK Srivastava is an experienced forester, with specialization in digitalization strategy and strategy implementation." },
+const seniorManagement = [
+  { name: "Swapan Mehra", role: "Founder and Trustee", img: 'images/team/t1.jpeg', bio: "Mr. Swapan Mehra is an environmental finance and climate policy expert with over 16 years of experience in developing climate change mitigation and adaptation projects." },
+  { name: "Raj Kumar Srivastava", role: "Trustee", img: 'images/team/t2.jpeg', bio: "Mr. R.K. Srivastava is an experienced forester, with specialization in digitalization strategy and strategy implementation." },
   { name: "Dr. Madhu Verma", role: "Trustee", img: 'images/team/t3.jpeg', bio: "Dr. Madhu Verma is an Environmental Economist & Policy Analyst with 39 years of rich experience in various facets." },
-  { name: "Mr. Anil Mehra", role: "Trustee", img: 'images/team/t4.jpeg', bio: "A self-motivated visionary, Maj Gen A K Mehra, AVSM, VSM (Veteran) has served in the Indian Army for 37 years." },
-  { name: "Mr. Jagjeet Singh Sareen", role: "Trustee", img: 'images/team/t5.jpeg', bio: "Mr. Jagjeet Sareen is Partner and India Head at Dalberg Advisors, leading climate initiatives across Asia Pacific and globally. He also co-hosts the Bharat Climate Forum and drives climate thought leadership, partnerships, and capacity building." },
-  { name: "Dr. Aakriti Wanchoo", role: "Trustee", img: 'images/team/t6.jpeg', bio: "Dr. Aakriti Wanchoo is a plant scientist and climate resilience expert at Iora Ecological Solutions. She has over 12 years of experience in sustainable agriculture and nature-based solutions." }
+  { name: "Maj Gen Anil Mehra", role: "Trustee", img: 'images/team/t4.jpeg', bio: "Maj Gen A.K. Mehra, AVSM, VSM (Veteran), served in the Indian Army for 37 years." },
+  { name: "Jagjeet Singh Sareen", role: "Trustee", img: 'images/team/t5.jpeg', bio: "Mr. Jagjeet Sareen is Partner and India Head at Dalberg Advisors, leading climate initiatives across Asia Pacific and globally. He also co-hosts the Bharat Climate Forum and drives climate thought leadership, partnerships, and capacity building." },
+  // { name: "Dr. Aakriti Wanchoo", role: "Trustee", img: 'images/team/t6.jpeg', bio: "Dr. Aakriti Wanchoo is a plant scientist and climate resilience expert at Iora Ecological Solutions. She has over 12 years of experience in sustainable agriculture and nature-based solutions." }
 ];
 
-const volunteers = [
-  { name: "Mr. Debojyoti Raha", role: "Lead Operations", img: 'images/team/v1.jpeg', bio: "Dr. Debojyoti Raha specializes in forestry, biodiversity conservation, and carbon assessment. His work focuses on ecosystem services, forest carbon, and traditional conservation practices." },
-  { name: "Mr. Shrinivas Hegde", role: "Field Coordinator", img: 'images/team/v2.jpeg', bio: "Shrinivas Hegde supports forestry and biodiversity conservation programs at IORA. He works on sustainable livelihood solutions and reducing forest dependence." },
-  { name: "Mr. Rahul Hudda", role: "Field Coordinator", img: 'images/team/v3.jpeg', bio: "Rahul Hudda is a climate and sustainability professional with expertise in ALM and ARR projects. He leads farmer engagement and community-based carbon initiatives." },
-  { name: "Dr. Gaini Sailu", role: "Regional Manager", img: 'images/team/v4.jpeg', bio: "Dr. Gaini Sailu is an environmental scientist and biodiversity conservation expert. He is known for his leadership in forestry, wildlife, and conservation programs." },
-  { name: "Mr. Dharmendra Singh Yadav", role: "Project Manager", img: 'images/team/v5.jpeg', bio: "Dharmendra works as a Data Analyst, supporting project data management and analysis. He specializes in using advanced MS Office tools for effective decision-making." },
-  { name: "Ms. Kamakshi Luthra", role: "Communication Manager", img: 'images/team/v6.jpeg', bio: "Kamakshi Luthra leads communication and outreach activities at IORA. Her expertise includes media relations, policy advocacy, and digital communications." },
-  { name: "Mr. Ambuj Shukla", role: "Project Manager", img: 'images/team/v7.jpeg', bio: "Ambuj Shukla is an environmental and forestry professional specializing in natural resource management, EIA, and carbon forestry." }
+const teamGroups = [
+  {
+    id: "admin", label: "Admin", people: [
+      { name: "Rabi Narayana Sahu", role: "Senior Manager", img: 'images/team/a1.jpeg', bio: "Mr. Rabi Narayana Sahu is instrumental in handling administrative affairs at IORA. He is responsible for overall office management, including vendors, procurement and invoices." },
+      { name: "Shibu Bhowmick", role: "Assistant Manager", img: 'images/team/a2.jpeg', bio: "" },
+      { name: "Tanushka Goyal", role: "Senior Associate", img: 'images/team/a3.jpeg', bio: "Tanushka Goyal works in the HR department, managing a wide range of HR functions. She oversees all HR-related tasks at IORA, including end-to-end recruitment, onboarding, data management and documentation, and assists with payroll processing and the implementation of HR policies." }
+    ]
+  },
+  {
+    id: "fundraising", label: "Fundraising", people: [
+      { name: "Shilpa Chandru Mahbubani", role: "Lead Advisor for Fundraising", img: 'images/team/f1.jpeg', bio: "Shilpa Mahbubani works on nature-based solutions (NbS) origination, fundraising and partnerships, at the intersection of climate finance and landscape-scale conservation. She has held communications and fundraising roles at organisations including WRRC and HSI, and has a Master's in Sustainable Management from IIFM Bhopal." },
+      { name: "Shruti Mangla", role: "Associate", img: 'images/team/f2.jpeg', bio: "Shruti Mangla works in the fundraising department and supports research and outreach initiatives. Her work focuses on developing project proposals, engagement, and building collaborations across sectors." }
+    ]
+  },
+  {
+    id: "operational", label: "Operational", people: [
+      { name: "Dr. Debojyoti Raha", role: "Lead Operations", img: 'images/team/v1.jpeg', bio: "Dr. Debojyoti Raha specializes in forestry, biodiversity conservation, and carbon assessment. His work focuses on ecosystem services, forest carbon, and traditional conservation practices." },
+      { name: "Shrinivas Hegde", role: "Field Coordinator", img: 'images/team/v2.jpeg', bio: "Shrinivas Hegde supports forestry and biodiversity conservation programs at IORA. He works on sustainable livelihood solutions and reducing forest dependence." },
+      { name: "Dr. Gaini Sailu", role: "Regional Manager", img: 'images/team/v3.jpeg', bio: "Dr. Gaini Sailu is an environmental scientist and biodiversity conservation expert. He is known for his leadership in forestry, wildlife, and conservation programs." },
+      { name: "Rahul Hudda", role: "Field Coordinator", img: 'images/team/v4.jpeg', bio: "Rahul Hudda is a climate and sustainability professional with expertise in ALM and ARR projects. He leads farmer engagement and community-based carbon initiatives." },
+      { name: "Dharmendra Singh Yadav", role: "Project Manager", img: 'images/team/v5.jpeg', bio: "Dharmendra works as a Data Analyst, supporting project data management and analysis. He specializes in using advanced MS Office tools for effective decision-making." },
+      { name: "Ambuj Shukla", role: "Project Manager", img: 'images/team/v6.jpeg', bio: "Ambuj Shukla is an environmental and forestry professional specializing in natural resource management, EIA, and carbon forestry." },
+      { name: "Jyoti Manral", role: "Shared Resource with IORA Ecological Solution", img: 'images/team/v7.jpeg', bio: "Jyoti Manral supports field-based research, data analysis, and community engagement across various projects. Her work includes conducting ecological surveys, supporting GIS-based mapping, and contributing to technical documentation and outreach materials." },
+      { name: "Jyoti Desai", role: "Shared Resource with IORA Ecological Solution", img: 'images/team/v8.jpeg', bio: "Jyoti Desai is a forestry and biodiversity researcher with extensive experience in plant identification, carbon stock estimation and phytodiversity analysis. And has contributed to urban afforestation projects." },
+      { name: "Hariharan Chandramohan", role: "Shared Resource with IORA Ecological Solution", img: 'images/team/v9.jpeg', bio: "Hariharan is a key researcher focusing on forestry and biodiversity initiatives. His expertise includes long-term ecological monitoring, habitat assessment, threat mitigation and developing outreach programmes that support conservation." },
+      { name: "Deepak C K", role: "Shared Resource with IORA Ecological Solution", img: 'images/team/v10.jpeg', bio: "Deepak specialises in nature-based solutions, ecosystem restoration and biodiversity conservation, with over 11 years of experience in India and abroad. He holds an M.Sc. from the Wildlife Institute of India, Dehradun, and has expertise in ecological surveys, species monitoring and Data Analysis. He has also worked with NCBS, ZSI and IISER Kolkata." }
+    ]
+  },
+  {
+    id: "communication", label: "Communication", people: [
+      { name: "Kamakshi Luthra", role: "Communication Manager", img: 'images/team/c1.jpeg', bio: "Kamakshi Luthra leads communication and outreach activities at IORA. Her expertise includes media relations, policy advocacy, and digital communications." },
+      { name: "Srishty Jangra", role: "Associate", img: 'images/team/c2.jpeg', bio: "Srishty works across communications, bringing together writing, design and storytelling to communicate ideas in ways that connect with people. Her work includes developing content and campaigns, managing social media, writing and editing publications, and designing communication materials, reports and digital creatives." },
+      { name: "Divyanshu Yadav", role: "Associate", img: 'images/team/c3.jpeg', bio: "Divyanshu supports communication, social media and content development. He designs and edits materials that simplify complex information, reflect IORA's brand voice and engage audiences." }
+    ]
+  }
 ];

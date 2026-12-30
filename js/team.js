@@ -5,15 +5,18 @@ window.initTeamPage = function () {
   if (!pageEl || pageEl.dataset.teamInit) return;
   pageEl.dataset.teamInit = '1';
 
-  if (typeof trustees === 'undefined' || typeof volunteers === 'undefined') { console.warn('team-section.js: trustees / volunteers not found – load data.js first'); delete pageEl.dataset.teamInit; return; }
+  if (typeof seniorManagement === 'undefined') { console.warn('team.js: seniorManagement not found – load data.js first'); delete pageEl.dataset.teamInit; return; }
+  /* sections after Senior Management: teamGroups (data.js); falls back to the old `volunteers` list */
+  const groups = (typeof teamGroups !== 'undefined' && teamGroups.length) ? teamGroups
+               : (typeof volunteers !== 'undefined' ? [{ id: 'volunteers', label: 'Volunteers', title: 'In the field, every season.', people: volunteers }] : []);
 
   /* ============================================================
-     PAGE 1 — Trustees
+     PAGE 1 — Senior Management
   ============================================================ */
-  const people = trustees.map(t => ({ name: t.name, role: t.role, img: t.img, bio: t.bio }));
+  const people = seniorManagement.map(t => ({ name: t.name, role: t.role, img: t.img, bio: t.bio }));
   function makeItem(pp) {
     const item = document.createElement('div');
-    item.className = 'pr-item';
+    item.className = 'pr-item' + (pp.bio ? '' : ' nobio');
     item.innerHTML = `<div class="pr-box" tabindex="0"><div class="pr-card"><img src="${pp.img}" alt="${pp.name}"><div class="pr-hov"><div class="hov-head"><h3>${pp.name}</h3><div class="role">${pp.role}</div></div><p>${pp.bio || ''}</p></div></div></div><div class="pr-name"><h3>${pp.name}</h3><span>${pp.role}</span></div>`;
     return item;
   }
@@ -114,9 +117,28 @@ window.initTeamPage = function () {
   if (_root && _stage) TeamParallax(_root, _stage); else console.warn('[team] #teamParallax / #prStage missing');
 
   /* ============================================================
-     PAGE 2 — VOLUNTEERS (beige section)
+     PAGE 2 — one block per group (same heading + card rows as the original Volunteers block)
   ============================================================ */
-  fillRows(document.getElementById('trRows'), volunteers, 4);
+  const host = document.getElementById('teamGroups');
+  if (!host) console.warn('[team] #teamGroups missing – use the new page 2 markup');
+  else {
+    host.innerHTML = '';
+    groups.forEach(g => {
+      const block = document.createElement('div');
+      block.className = 'tr-group';
+      block.innerHTML = '<div class="wrap tr-head"><div class="eyebrow reveal">' + g.label + '</div>' +
+        (g.title ? '<h2 class="reveal">' + g.title + '</h2>' : '') + '</div>' +
+        '<div class="wrap tr-body"><div class="tr-rows reveal"></div></div>';
+      const rowsHost = block.querySelector('.tr-rows');
+      for (let i = 0; i < g.people.length; i += 4) {          // rows of 4, like the original
+        const row = document.createElement('div');
+        row.className = 'pr-row';
+        g.people.slice(i, i + 4).forEach(pp => row.appendChild(makeItem(pp)));
+        rowsHost.appendChild(row);
+      }
+      host.appendChild(block);
+    });
+  }
 
 
   /* Scroll reveal for the team page */

@@ -1,35 +1,15 @@
 #page-team {
-  --t-forest-deep: #2f4a36;
-  --t-stone: var(--stone, #eee8da);
-  --t-sand: #a67c45;
-  --t-sand-light: #e6d3a8;
-  --t-ink: var(--ink, #131209);
-  --t-font-mono: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace);
-  --t-ease: var(--ease, cubic-bezier(.22, 1, .36, 1));
-  --accent: #b4763f;
-}
-
-#page-team * {
-  box-sizing: border-box
+  --sand-light: #e6d3a8;   /* light sand for text on dark green (no global token) */
 }
 
 #page-team .section-stone {
-  background: var(--t-stone);
-  color: var(--t-ink);
+  background: var(--stone);
+  color: var(--ink);
   padding: 100px 0
-}
-
-#page-team .section-stone .eyebrow::before {
-  background: var(--t-sand)
 }
 
 #page-team .section-stone h2 {
   margin-top: 16px
-}
-
-#page-team .reveal.visible {
-  opacity: 1;
-  transform: none
 }
 
 
@@ -42,8 +22,8 @@
   flex-direction: column;
   overflow: hidden;
   overflow: clip;
-  background: var(--t-forest-deep);
-  color: var(--t-stone);
+  background: var(--forest);
+  color: var(--stone);
 }
 
 /* dark overlay that dims the photos on the first screen */
@@ -126,38 +106,17 @@
   margin-top: 16px
 }
 
-#page-team .pr-head .pr-title {
-  display: block
-}
-
-#page-team h2 {
+#page-team h2,
+#page-team .pr-title {
   font-size: clamp(28px, 4vw, 52px)
 }
 
 #page-team .pr-title {
-  font-family: var(--font-display, Georgia, serif);
+  display: block;
+  margin-top: 16px;
+  font-family: var(--font-display);
   font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -.015em;
-  font-size: clamp(28px, 4vw, 52px);
-  margin-top: 16px
-}
-
-/* eyebrow: global .eyebrow */
-#page-team .pr-header .eyebrow,
-#page-team .pr-head .eyebrow {
-  color: var(--t-sand)
-}
-
-#page-team .pr-header .eyebrow::before,
-#page-team .pr-head .eyebrow::before,
-#page-team .tr-head .eyebrow::before {
-  width: 28px;
-  background: currentColor
-}
-
-#page-team .tr-head .eyebrow {
-  color: #8a6a3a
+  line-height: 1.1
 }
 
 /* stage + rows */
@@ -215,7 +174,7 @@
   border-radius: 2px;
   background: #2c3d30;
   box-shadow: 0 0 0 rgba(0, 0, 0, 0);
-  transition: left .55s var(--t-ease), right .55s var(--t-ease), height .55s var(--t-ease), background-color .45s ease, border-radius .45s ease, box-shadow .45s ease
+  transition: left .55s var(--ease), right .55s var(--ease), height .55s var(--ease), background-color .45s ease, border-radius .45s ease, box-shadow .45s ease
 }
 
 .pr-card img {
@@ -227,7 +186,7 @@
   object-fit: cover;
   object-position: left top;
   border-radius: 0;
-  transition: top .55s var(--t-ease), left .55s var(--t-ease), width .55s var(--t-ease), height .55s var(--t-ease), border-radius .55s var(--t-ease)
+  transition: top .55s var(--ease), left .55s var(--ease), width .55s var(--ease), height .55s var(--ease), border-radius .55s var(--ease)
 }
 
 .pr-name {
@@ -238,17 +197,16 @@
 
 .pr-name h3 {
   font-size: 1.15rem;
-  color: var(--t-stone)
+  color: var(--stone)
 }
 
 .pr-name span {
   display: block;
   margin-top: .3rem;
-  font-family: var(--t-font-mono);
   font-size: 10px;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--t-sand-light)
+  color: var(--sand-light)
 }
 
 .pr-hov {
@@ -270,7 +228,7 @@
 
 .pr-hov h3 {
   font-size: clamp(1.05rem, 1.5vw, 1.35rem);
-  color: var(--t-ink);
+  color: var(--ink);
   line-height: 1.15
 }
 
@@ -294,7 +252,7 @@
   left: -8%;
   right: -8%;
   height: calc(100% + 4.5rem);
-  background-color: var(--t-stone);
+  background-color: var(--stone);
   border-radius: 12px;
   box-shadow: 0 24px 48px rgba(0, 0, 0, .45)
 }
@@ -354,25 +312,25 @@
 }
 
 .tr-rows .pr-name h3 {
-  color: var(--t-ink)
+  color: var(--ink)
 }
 
 .tr-rows .pr-name span {
-  color: var(--t-sand)
+  color: var(--sand)
 }
 
 .tr-rows .pr-box:hover .pr-card,
 .tr-rows .pr-box:focus-visible .pr-card,
 .tr-rows .pr-box.open .pr-card {
-  background-color: var(--t-forest-deep)
+  background-color: var(--forest)
 }
 
 .tr-rows .pr-hov h3 {
-  color: var(--t-stone)
+  color: var(--stone)
 }
 
 .tr-rows .pr-hov .role {
-  color: var(--t-sand-light)
+  color: var(--sand-light)
 }
 
 .tr-rows .pr-hov p {
@@ -496,81 +454,21 @@
 }
 
 
-/* ---------- Page 2: volunteers ---------- */
-.volunteer-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-top: 60px;
-  position: relative;
-  z-index: 1
+/* ---------- Page 2: extra groups (Admin, Fundraising, Operational, Communication) ---------- */
+#page-team .tr-group + .tr-group{margin-top:100px}
+@media (max-width:700px){ #page-team .tr-group + .tr-group{margin-top:64px} }
+
+/* people without a bio: compact hover (photo + name + role, centred) */
+#page-team .pr-item.nobio .pr-hov{display:flex; align-items:center}
+#page-team .pr-item.nobio .pr-box:hover .pr-card img,#page-team .pr-item.nobio .pr-box:focus-visible .pr-card img,#page-team .pr-item.nobio .pr-box.open .pr-card img{top:calc(50% - 2.9rem)}
+#page-team .pr-item.nobio .pr-hov .hov-head{min-height:5.8rem}
+#page-team .pr-item.nobio .pr-hov p{display:none}
+@media (max-width:700px){
+  #page-team .pr-item.nobio .pr-box:hover .pr-card img,#page-team .pr-item.nobio .pr-box:focus-visible .pr-card img,#page-team .pr-item.nobio .pr-box.open .pr-card img{top:calc(50% - 2rem)}
+  #page-team .pr-item.nobio .pr-hov .hov-head{min-height:4rem}
 }
 
-.volunteer-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 2px;
-  aspect-ratio: 3/4;
-  cursor: pointer;
-  background: #2c3d30
-}
-
-.volunteer-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .8s var(--t-ease)
-}
-
-.volunteer-card:hover img {
-  transform: scale(1.1)
-}
-
-.volunteer-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(19, 18, 9, .92));
-  opacity: .7;
-  transition: opacity .4s ease
-}
-
-.volunteer-card:hover::after {
-  opacity: 1
-}
-
-.volunteer-card .vc-info {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
-  z-index: 1;
-  color: var(--t-stone);
-  transform: translateY(10px);
-  opacity: .85;
-  transition: transform .4s ease
-}
-
-.volunteer-card:hover .vc-info {
-  transform: translateY(0)
-}
-
-.volunteer-card .vc-info h6 {
-  font-size: 14px;
-  font-weight: 600;
-  font-family: system-ui, sans-serif
-}
-
-.volunteer-card .vc-info span {
-  font-family: var(--t-font-mono);
-  font-size: 9.5px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--t-sand-light)
-}
-
-@media (max-width:900px) {
-  .volunteer-grid {
-    grid-template-columns: repeat(2, 1fr)
-  }
+#page-team .pr-name span,
+#page-team .pr-hov .role {
+  font-family: var(--font-mono);
 }

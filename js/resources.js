@@ -68,7 +68,6 @@
       panel.innerHTML = `
         <img src="${m.img}" alt="${m.title}">
         <div>
-          <div class="eyebrow">${m.m}</div>
           <h3>${m.title}</h3>
           <p>${m.desc}</p>
           <div class="mp-stats">

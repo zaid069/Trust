@@ -2,12 +2,13 @@
 
 #focus {
   padding-bottom: 0;
+  --focus-h: 90vh;
 }
 
 .focus-demo-container {
   display: flex;
   align-items: stretch;
-  height: 100vh;
+  height: var(--focus-h);
   position: relative;
   margin-top: 0;
   width: 100vw;
@@ -25,35 +26,22 @@
   margin-top: 10px;
   position: relative;
   z-index: 2;
-  height: 100vh;
+  height: var(--focus-h);
 }
 
 .focus-demo-left .eyebrow {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  letter-spacing: .22em;
-  text-transform: uppercase;
   color: #c3a06a;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 500;
+  /* lighter sand, readable on the dark panel; font, size, spacing and the box come from global .eyebrow */
   margin-bottom: 28px;
 }
 
 .focus-demo-left .eyebrow::before {
-  content: '';
-  width: 22px;
-  height: 1px;
-  background: #c3a06a;
+  background: currentColor;
 }
 
 .focus-demo-left h2 {
-  font-family: 'Fraunces', Georgia, serif;
   font-size: clamp(26px, 3vw, 42px);
-  font-weight: 400;
   line-height: 1.1;
-  letter-spacing: -0.015em;
   max-width: 14ch;
   margin-bottom: 28px;
 }
@@ -63,7 +51,6 @@
   line-height: 1.75;
   opacity: .7;
   max-width: 44ch;
-  font-family: 'Manrope', system-ui, sans-serif;
 }
 
 /* ============ RIGHT PANEL ============ */
@@ -72,7 +59,7 @@
   display: flex;
   align-items: stretch;
   position: relative;
-  height: 100vh;
+  height: var(--focus-h);
 }
 
 /* ============ COLUMNS ============ */
@@ -95,14 +82,14 @@
 }
 
 .focus-demo-right .col.inactive {
-  flex: 0 0 120px;
+  flex: 0 0 140px;
   opacity: .6;
 }
 
 .focus-demo-right .col.active {
   flex: 1 1 auto;
   opacity: 1;
-  background: #eee8da;
+  background: var(--stone);
   color: #21362a;
 }
 
@@ -131,7 +118,6 @@
 
 /* ---- number ---- */
 .focus-demo-right .col-num {
-  font-family: var(--font-body);
   font-size: 13px;
   color: #c3a06a;
   letter-spacing: .1em;
